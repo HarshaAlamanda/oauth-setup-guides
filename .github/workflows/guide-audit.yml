@@ -1,0 +1,101 @@
+name: Guide Audit
+
+on:
+  pull_request:
+    paths:
+      - "backend/guides/library/**"
+  schedule:
+    - cron: "0 9 * * 1" # Every Monday at 09:00 UTC
+
+jobs:
+  audit:
+    name: Validate Guides
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Validate all guide schemas
+        run: |
+          python -c "
+          import json, sys
+          from pathlib import Path
+          from guides.schema import OAuthGuide
+
+          lib = Path('guides/library')
+          files = sorted(lib.glob('*.json'))
+          passed, failed = [], []
+
+          for f in files:
+              try:
+                  guide = OAuthGuide(**json.loads(f.read_text()))
+                  passed.append(f.name)
+              except Exception as e:
+                  failed.append((f.name, str(e)))
+
+          print(f'Validated {len(files)} guides: {len(passed)} passed, {len(failed)} failed')
+          print()
+
+          if failed:
+              print('FAILURES:')
+              for name, err in failed:
+                  print(f'  {name}: {err}')
+              sys.exit(1)
+          "
+
+      - name: Check for duplicate slugs
+        run: |
+          python -c "
+          import json, sys
+          from pathlib import Path
+
+          slugs = {}
+          for f in sorted(Path('guides/library').glob('*.json')):
+              data = json.loads(f.read_text())
+              slug = data.get('slug', '')
+              if slug in slugs:
+                  print(f'Duplicate slug \"{slug}\": {slugs[slug]} and {f.name}')
+                  sys.exit(1)
+              slugs[slug] = f.name
+
+          print(f'All {len(slugs)} slugs are unique.')
+          "
+
+      - name: Check guide completeness
+        run: |
+          python -c "
+          import json
+          from pathlib import Path
+
+          required_fields = ['app', 'slug', 'difficulty', 'steps', 'sources', 'confidence']
+          issues = []
+
+          for f in sorted(Path('guides/library').glob('*.json')):
+              data = json.loads(f.read_text())
+              missing = [k for k in required_fields if not data.get(k)]
+              if missing:
+                  issues.append(f'{f.name}: missing {missing}')
+              if not data.get('steps'):
+                  issues.append(f'{f.name}: no steps defined')
+              if not data.get('sources'):
+                  issues.append(f'{f.name}: no sources cited')
+
+          if issues:
+              print('Completeness issues:')
+              for i in issues:
+                  print(f'  {i}')
+          else:
+              print('All guides have required fields, steps, and sources.')
+          "
