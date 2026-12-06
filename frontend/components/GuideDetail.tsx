@@ -12,6 +12,16 @@ import DifficultyBadge, { DifficultyMeter } from './DifficultyBadge';
 
 export { DifficultyBadge };
 
+function downloadBlob(filename: string, text: string, mime: string) {
+  const blob = new Blob([text], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
 const CONFIDENCE: Record<string, { label: string; cls: string }> = {
   verified:         { label: 'Verified from docs',  cls: 'border-emerald-400/40 text-emerald-300' },
   source_supported: { label: 'Source supported',     cls: 'border-sky-400/40 text-sky-300' },
@@ -274,24 +284,22 @@ export default function GuideDetail({
               <button type="button" onClick={handleShare} className="btn-light btn-sm">
                 {copied ? 'Link copied' : 'Share'}
               </button>
-              <a
-                href={`/exports/${guide.slug}?format=md`}
-                download={`${guide.slug}-oauth-guide.md`}
-                onClick={() => prepareExport('md')}
+              <button
+                type="button"
+                onClick={() => { prepareExport('md'); downloadBlob(`${guide.slug}-oauth-guide.md`, guideToMarkdown(guide), 'text/markdown'); }}
                 className="btn-ghost btn-sm"
                 title="Download Markdown file"
               >
                 .md
-              </a>
-              <a
-                href={`/exports/${guide.slug}?format=json`}
-                download={`${guide.slug}-oauth-guide.json`}
-                onClick={() => prepareExport('json')}
+              </button>
+              <button
+                type="button"
+                onClick={() => { prepareExport('json'); downloadBlob(`${guide.slug}-oauth-guide.json`, JSON.stringify(guide, null, 2), 'application/json'); }}
                 className="btn-ghost btn-sm"
                 title="Download JSON file"
               >
                 .json
-              </a>
+              </button>
             </div>
             {shareFallback && (
               <div className="mt-3 w-full rounded-xl border border-white/20 bg-white/95 p-3 text-left text-ink" role="status">
@@ -331,7 +339,7 @@ export default function GuideDetail({
                 />
                 <div className="mt-2 flex flex-wrap items-center gap-2">
                   <button type="button" onClick={copyExport} className="btn-outline btn-sm">{exportCopied ? 'Contents copied' : 'Copy contents'}</button>
-                  <a href={`/exports/${guide.slug}?format=${exportPreview.filename.endsWith('.md') ? 'md' : 'json'}`} download={exportPreview.filename} className="btn-black btn-sm">Download {exportPreview.filename.endsWith('.md') ? 'Markdown' : 'JSON'} file</a>
+                  <button type="button" onClick={() => downloadBlob(exportPreview.filename, exportPreview.text, exportPreview.mime)} className="btn-black btn-sm">Download {exportPreview.filename.endsWith('.md') ? 'Markdown' : 'JSON'} file</button>
                   <span className="text-xs text-zinc-500">If downloads are blocked, paste the copied text into a file named {exportPreview.filename}.</span>
                 </div>
               </section>
