@@ -11,7 +11,7 @@ export function generateStaticParams() {
   return GUIDE_SLUGS.map((slug) => ({ slug }));
 }
 
-export const dynamicParams = true;
+export const dynamicParams = false;
 
 export default function GuidePage() {
   return <GuidePageClient />;
