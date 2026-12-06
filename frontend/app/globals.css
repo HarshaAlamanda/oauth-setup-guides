@@ -175,7 +175,7 @@ a { text-decoration:none; }
 .home-hero-photo { position:relative; min-width:0; width:100%; min-height:370px; max-height:540px; aspect-ratio:1.4/1; overflow:hidden; isolation:isolate; border:1px solid rgba(255,255,255,.78); border-radius:30px; background:#dfe6e9; box-shadow:0 26px 70px rgba(7,12,20,.24),inset 0 1px 0 rgba(255,255,255,.8); }
 .home-hero-photo::before { content:""; position:absolute; z-index:2; inset:10px; pointer-events:none; border:1px solid rgba(255,255,255,.42); border-radius:22px; }
 .home-hero-photo::after { content:""; position:absolute; z-index:1; inset:0; pointer-events:none; background:linear-gradient(180deg,rgba(12,18,24,.07) 0%,transparent 31%,rgba(12,18,24,.12) 53%,rgba(12,18,24,.48) 100%); }
-.landing-team-photo { z-index:0; object-fit:cover; object-position:48% center; transform:scale(1.035); animation:landingCameraDrift 22s ease-in-out infinite alternate; will-change:transform; }
+.landing-team-photo { position:absolute; inset:0; width:100%; height:100%; z-index:0; object-fit:cover; object-position:48% center; transform:scale(1.035); animation:landingCameraDrift 22s ease-in-out infinite alternate; will-change:transform; }
 .landing-photo-panel { position:absolute; z-index:3; border:1px solid rgba(255,255,255,.62); color:#252a30; background:rgba(255,255,255,.74); -webkit-backdrop-filter:blur(22px) saturate(155%); backdrop-filter:blur(22px) saturate(155%); box-shadow:0 12px 34px rgba(13,23,37,.14),inset 0 1px 0 rgba(255,255,255,.85); }
 .landing-photo-panel { right:22px; bottom:22px; left:22px; display:flex; flex-direction:column; align-items:flex-start; gap:7px; padding:19px 20px 15px; border-radius:20px; animation:landingCaptionFloat 9s ease-in-out infinite; }
 .landing-photo-label { color:#65707c; font-size:9px; font-weight:650; letter-spacing:.12em; text-transform:uppercase; }
@@ -214,7 +214,7 @@ a { text-decoration:none; }
 .generate-main { min-width:0; }
 .generate-photo-card { position:sticky; top:104px; min-height:0; max-height:500px; overflow:hidden; align-self:center; aspect-ratio:1.2/1; border:1px solid rgba(255,255,255,.82); border-radius:30px; background:#e8edf0; box-shadow:0 30px 76px rgba(26,39,58,.14),0 3px 12px rgba(26,39,58,.07),inset 0 1px 0 rgba(255,255,255,.96); isolation:isolate; }
 .generate-photo-card::before { content:""; position:absolute; z-index:3; inset:10px; pointer-events:none; border:1px solid rgba(255,255,255,.34); border-radius:22px; }
-.team-photo { object-fit:cover; object-position:48% center; transform:scale(1.015); transition:transform .7s cubic-bezier(.22,.68,0,1); }
+.team-photo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:48% center; transform:scale(1.015); transition:transform .7s cubic-bezier(.22,.68,0,1); }
 .generate-photo-card:hover .team-photo { transform:scale(1.045); }
 .photo-soften { position:absolute; z-index:1; inset:0; background:linear-gradient(180deg,rgba(12,20,31,.02) 30%,rgba(12,20,31,.14) 58%,rgba(12,20,31,.45) 100%); }
 .photo-glass-chip,.photo-glass-note { position:absolute; z-index:4; border:1px solid rgba(255,255,255,.58); background:rgba(255,255,255,.66); -webkit-backdrop-filter:blur(24px) saturate(165%); backdrop-filter:blur(24px) saturate(165%); box-shadow:0 10px 32px rgba(18,30,46,.12),inset 0 1px 0 rgba(255,255,255,.86); }

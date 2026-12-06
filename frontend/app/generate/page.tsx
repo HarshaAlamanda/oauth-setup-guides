@@ -333,7 +333,8 @@ function GeneratePageInner() {
           </div>
 
           <aside className="generate-photo-card" aria-label="Colleagues discussing a project around a computer">
-            <Image src="/images/pinterest/creative-collaboration.jpg" alt="Colleagues planning a project together with notes, documents and a laptop on the table" fill priority sizes="(max-width: 900px) 100vw, 48vw" className="team-photo" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/images/pinterest/creative-collaboration.jpg`} alt="Colleagues planning a project together with notes, documents and a laptop on the table" className="team-photo" />
             <div className="photo-soften" />
             <div className="photo-glass-chip"><span className="photo-live-dot"/> Thoughtful OAuth research</div>
             <div className="photo-glass-note">

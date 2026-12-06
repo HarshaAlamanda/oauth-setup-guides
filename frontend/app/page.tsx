@@ -190,12 +190,10 @@ export default function HomePage() {
           </div>
 
           <figure className="home-hero-photo">
-            <Image
-              src="/images/pinterest/office-team.jpg"
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/images/pinterest/office-team.jpg`}
               alt="Colleagues in a business meeting sharing ideas around a conference table"
-              fill
-              priority
-              sizes="(max-width: 1023px) 100vw, 48vw"
               className="landing-team-photo"
             />
             <figcaption className="landing-photo-panel">
