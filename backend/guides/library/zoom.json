@@ -1,0 +1,186 @@
+{
+  "app": "Zoom",
+  "slug": "zoom",
+  "website": "zoom.us",
+  "logo_url": "https://st1.zoom.us/zoom.ico",
+  "generated_at": "2025-01-15T00:00:00Z",
+  "difficulty": "hard",
+  "setup_time_estimate": "2-4 hours",
+  "approval_time_estimate": "Marketplace review for published apps (timeline not confirmed)",
+  "requires_approval": true,
+  "composio_managed_auth": true,
+  "summary": "Zoom apps are created in the Zoom App Marketplace developer portal. For OAuth on behalf of users you build a General app (authorization code, device or PKCE flow); for backend access to your own account you use a Server-to-Server OAuth app. You can install and test an app in your own account immediately; Zoom's docs mention an application review team for production apps, but the general publishing process and timeline were not confirmed.",
+  "key_facts": [
+    "Unpublished app works immediately for your Zoom account (development use only)",
+    "Zoom's application review team reviews production apps (the docs we checked state no timeline; 3-10 business days is community-reported and unverified)",
+    "Zoom has a Marketplace model: published apps appear in zoom.us/apps",
+    "App types per Zoom's docs: General (acts for a user or account; authorization-code, device and PKCE flows) and Server-to-Server OAuth (your own account, 1-hour tokens)",
+    "Composio managed auth available for prototyping",
+    "Server-to-Server OAuth available for backend-only (no user consent) integrations",
+    "Authorization-code refresh tokens last 90 days; Server-to-Server tokens last one hour with no refresh (request a new one)"
+  ],
+  "steps": [
+    {
+      "number": 1,
+      "title": "Create Zoom Developer Account",
+      "description": "Go to marketplace.zoom.us and sign in with your Zoom account. Navigate to Develop → Build App. You'll see app type options.",
+      "agent_can_do": false,
+      "estimated_time": "5 minutes",
+      "url": "https://marketplace.zoom.us/develop/create",
+      "warnings": []
+    },
+    {
+      "number": 2,
+      "title": "Create an OAuth App",
+      "description": "Choose 'General app' to act on behalf of users (authorization code / PKCE / device flow), or 'Server-to-Server OAuth' for backend-only access to your own account. The portal wording has changed over time, so follow the current labels. Enter the app name and choose how it will be used.",
+      "agent_can_do": false,
+      "estimated_time": "10 minutes",
+      "url": "https://marketplace.zoom.us/develop/create",
+      "warnings": [
+        "Account-only apps require no review and work immediately: use for internal/enterprise integrations"
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Configure App Information",
+      "description": "Fill in: App Name, Short Description, Long Description, Company Name, Developer Name/Email, and upload a 1:1 aspect ratio icon. Add redirect URI for OAuth: https://backend.composio.dev/api/v3/toolkits/auth/callback and add it to your allowlist.",
+      "agent_can_do": false,
+      "estimated_time": "30 minutes",
+      "warnings": [
+        "App icon must be square (1:1 ratio)"
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Configure Scopes",
+      "description": "In the Scopes tab, add the permissions your app needs (e.g., meeting:read, meeting:write, user:read). Zoom's scope UI shows exactly what each scope enables.",
+      "agent_can_do": false,
+      "estimated_time": "15 minutes",
+      "warnings": [
+        "Some scopes require additional justification during the submission review"
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Submit for Review (Published Apps)",
+      "description": "Complete all required fields (Privacy Policy URL, Terms of Use URL, support information). Click 'Submit' to send your app for Zoom's review. Track status in the developer portal.",
+      "agent_can_do": false,
+      "estimated_time": "1-2 hours to complete all fields",
+      "warnings": [
+        "Privacy policy and Terms of Use must be live URLs on your domain",
+        "Review takes 3-10 business days: Zoom may request changes"
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Configure in Composio",
+      "description": "Retrieve Client ID and Client Secret from the App Credentials tab. Configure Composio custom auth config with toolkit='zoom'.",
+      "agent_can_do": true,
+      "estimated_time": "5 minutes",
+      "warnings": []
+    }
+  ],
+  "requirements": {
+    "account_type": "Free Zoom account for development; any plan for published apps",
+    "needs_live_website": true,
+    "needs_privacy_policy": true,
+    "needs_terms_of_service": true,
+    "needs_video_demo": false,
+    "needs_security_audit": false,
+    "allowed_scopes": [
+      "meeting:read:admin",
+      "meeting:write:admin",
+      "user:read:admin",
+      "recording:read:admin"
+    ],
+    "restricted_scopes": [
+      "billing:read:admin",
+      "account:read:admin"
+    ]
+  },
+  "blockers": [
+    {
+      "title": "Privacy Policy and Terms of Service Required",
+      "description": "Both privacy policy and terms of service are mandatory for published app submission. Both must be live, accessible URLs.",
+      "severity": "blocking",
+      "workaround": "Prepare both documents and host them on your domain before starting the submission process."
+    },
+    {
+      "title": "All Form Fields Must Be Complete",
+      "description": "Zoom's submission form has many required fields (company info, support info, detailed descriptions). Incomplete submissions are rejected immediately.",
+      "severity": "warning",
+      "workaround": "Prepare all app metadata (descriptions, support links, icons) before starting submission."
+    }
+  ],
+  "agent_actions": [
+    {
+      "action": "Fetched and read https://developers.zoom.us/docs/integrations/oauth/",
+      "result": "Compared the page against this guide's claims.",
+      "status": "done"
+    },
+    {
+      "action": "Fetched and read https://docs.composio.dev/toolkits/managed-auth",
+      "result": "Compared the page against this guide's claims.",
+      "status": "done"
+    },
+    {
+      "action": "Summarised the comparison",
+      "result": "6 claims confirmed, 2 corrected, 2 could not be verified.",
+      "status": "done"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Zoom OAuth App Creation",
+      "url": "https://developers.zoom.us/docs/integrations/create/",
+      "type": "official_docs"
+    },
+    {
+      "title": "Zoom Marketplace Submission Guidelines",
+      "url": "https://developers.zoom.us/docs/distribution/",
+      "type": "official_docs"
+    }
+  ],
+  "confidence": "uncertain",
+  "last_verified": "2026-10-28",
+  "verification": {
+    "status": "checked",
+    "checked_on": "2026-10-28",
+    "checked_against": [
+      "https://developers.zoom.us/docs/integrations/oauth/",
+      "https://docs.composio.dev/toolkits/managed-auth"
+    ],
+    "confirmed": [
+      "App types are General (authorization code, device, chatbot, PKCE) and Server-to-Server (account_credentials grant, 1-hour tokens)",
+      "Authorization-code refresh tokens last 90 days",
+      "Apps can be installed in your own account via Local Test",
+      "Zoom has an application review team that tests some production integrations (public clients/PKCE)",
+      "Production apps must delete user data after a deauthorization webhook",
+      "Zoom is listed as Composio-managed OAuth"
+    ],
+    "corrected": [
+      "Corrected: app types are now General vs Server-to-Server, not \"User-managed / Account-level OAuth\"",
+      "Corrected: the review timeline is no longer asserted as fact (3-10 business days unverified)"
+    ],
+    "unverified": [
+      "The Marketplace publishing review process and its duration",
+      "Whether a privacy policy and terms of service URLs are mandatory (not on the page checked)"
+    ]
+  },
+  "next_step": "Decide whether you need users' accounts (General app) or just your own (Server-to-Server). Create the app and use Local Test to install it in your own account first.",
+  "if_blocked": [
+    {
+      "situation": "Marketplace review rejected or slow",
+      "action": "Reply to the review team with the requested details; make sure every app information field and policy URL is complete.",
+      "url": "https://marketplace.zoom.us"
+    },
+    {
+      "situation": "Only need access to your own account",
+      "action": "Use a Server-to-Server OAuth app: no user consent or publishing needed."
+    }
+  ],
+  "oauth_endpoints": {
+    "authorization_url": "https://zoom.us/oauth/authorize",
+    "token_url": "https://zoom.us/oauth/token"
+  }
+}

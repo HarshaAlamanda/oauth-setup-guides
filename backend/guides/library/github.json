@@ -1,0 +1,181 @@
+{
+  "app": "GitHub",
+  "slug": "github",
+  "website": "github.com",
+  "logo_url": "https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png",
+  "generated_at": "2025-01-15T00:00:00Z",
+  "difficulty": "easy",
+  "setup_time_estimate": "30-60 minutes",
+  "approval_time_estimate": "Instant (no approval needed)",
+  "requires_approval": false,
+  "composio_managed_auth": true,
+  "summary": "GitHub OAuth apps are the simplest to set up in the ecosystem. Registration is entirely self-service through your GitHub account settings: no external review, no approval queue. Your app is ready to use the moment you save it. Composio also provides managed auth for GitHub, meaning you can prototype without any setup at all.",
+  "key_facts": [
+    "No approval or review process: goes live immediately",
+    "Free GitHub account is sufficient; no paid plan needed",
+    "Up to 10 callback URLs can be registered per OAuth app",
+    "Personal OAuth apps live under user settings; team apps should be owned by a GitHub Organization",
+    "Rate limits are shared across all users of your app: plan accordingly",
+    "Composio managed auth available: prototype without registering your own app",
+    "GitHub recommends considering a GitHub App first: OAuth Apps can only act on behalf of a user, while GitHub Apps have fine-grained permissions and short-lived tokens",
+    "\"Expire user access tokens\" is enabled by default: uncheck it only if your app cannot handle refresh tokens yet"
+  ],
+  "steps": [
+    {
+      "number": 1,
+      "title": "Navigate to OAuth App Registration",
+      "description": "Go to GitHub Settings → Developer settings → OAuth Apps → 'New OAuth App'. If building for a team, use your GitHub Organization's settings instead to ensure the app is org-owned.",
+      "agent_can_do": false,
+      "estimated_time": "2 minutes",
+      "url": "https://github.com/settings/developers",
+      "warnings": []
+    },
+    {
+      "number": 2,
+      "title": "Fill in Application Details",
+      "description": "Enter: Application name (shown to users on consent screen), Homepage URL (your app's URL), Application description (optional but recommended), and Authorization callback URL (e.g., https://backend.composio.dev/api/v3/toolkits/auth/callback if using Composio). The callback URL must be an exact HTTPS URL.",
+      "agent_can_do": false,
+      "estimated_time": "5 minutes",
+      "url": "https://github.com/settings/applications/new",
+      "warnings": [
+        "The callback URL must match exactly: GitHub does not support wildcards",
+        "For Composio integration, use: https://backend.composio.dev/api/v3/toolkits/auth/callback"
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Register the Application",
+      "description": "Click 'Register application'. GitHub immediately creates your OAuth app and shows your Client ID. The app is live at this point.",
+      "agent_can_do": false,
+      "estimated_time": "1 minute",
+      "warnings": []
+    },
+    {
+      "number": 4,
+      "title": "Generate Client Secret",
+      "description": "On the app settings page, click 'Generate a new client secret'. Copy it immediately: GitHub will never show it again. Store it securely (environment variable, secrets manager).",
+      "agent_can_do": false,
+      "estimated_time": "2 minutes",
+      "warnings": [
+        "Client secret is shown only once: copy it before leaving the page",
+        "Never commit client secret to source control"
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Configure in Composio",
+      "description": "In Composio, create a custom auth config: set toolkit='github', type='use_custom_auth', auth_scheme='OAUTH2', and provide your client_id and client_secret. Set oauth_redirect_uri to Composio's callback URL.",
+      "agent_can_do": true,
+      "estimated_time": "5 minutes",
+      "url": "https://app.composio.dev",
+      "warnings": []
+    }
+  ],
+  "requirements": {
+    "account_type": "Free GitHub account (individual) or GitHub Organization (for org-owned apps)",
+    "needs_live_website": false,
+    "needs_privacy_policy": false,
+    "needs_terms_of_service": false,
+    "needs_video_demo": false,
+    "needs_security_audit": false,
+    "allowed_scopes": [
+      "repo",
+      "read:user",
+      "user:email",
+      "read:org",
+      "gist",
+      "notifications"
+    ],
+    "restricted_scopes": [
+      "delete_repo",
+      "admin:org",
+      "admin:repo_hook"
+    ]
+  },
+  "blockers": [
+    {
+      "title": "Callback URL mismatch",
+      "description": "GitHub requires exact callback URL matches. If your URL doesn't match exactly (including trailing slashes), the OAuth flow will fail with a 'redirect_uri_mismatch' error.",
+      "severity": "blocking",
+      "workaround": "Add all needed callback URLs in the app settings. You can add up to 10 callback URLs."
+    },
+    {
+      "title": "Rate limits on shared apps",
+      "description": "All users of your GitHub OAuth app share the same rate limit pool (5,000 requests/hour per user token, but secondary limits apply to the app level).",
+      "severity": "warning",
+      "workaround": "Implement request caching and respect rate limit headers (X-RateLimit-*)."
+    }
+  ],
+  "agent_actions": [
+    {
+      "action": "Fetched and read https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+      "result": "Compared the page against this guide's claims.",
+      "status": "done"
+    },
+    {
+      "action": "Fetched and read https://docs.composio.dev/toolkits/managed-auth",
+      "result": "Compared the page against this guide's claims.",
+      "status": "done"
+    },
+    {
+      "action": "Summarised the comparison",
+      "result": "5 claims confirmed, 3 corrected, 2 could not be verified.",
+      "status": "done"
+    }
+  ],
+  "sources": [
+    {
+      "title": "GitHub OAuth Apps Documentation",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+      "type": "official_docs"
+    },
+    {
+      "title": "Composio Auth Config Documentation",
+      "url": "https://docs.composio.dev/toolkits/managed-auth",
+      "type": "official_docs"
+    }
+  ],
+  "confidence": "verified",
+  "last_verified": "2026-10-28",
+  "verification": {
+    "status": "checked",
+    "checked_on": "2026-10-28",
+    "checked_against": [
+      "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+      "https://docs.composio.dev/toolkits/managed-auth"
+    ],
+    "confirmed": [
+      "Registration path: Settings → Developer settings → OAuth apps → New OAuth App",
+      "Required fields: application name, homepage URL, authorization callback URL",
+      "The docs describe no review or approval step",
+      "A user or organization can own up to 100 OAuth apps",
+      "GitHub is listed as Composio-managed OAuth"
+    ],
+    "corrected": [
+      "Callback URLs: up to 10 are allowed (guide implied a single exact URL): updated",
+      "Added: GitHub recommends GitHub Apps first, and OAuth Apps can only act on behalf of a user",
+      "Added: user access tokens expire by default"
+    ],
+    "unverified": [
+      "\"Rate limits are shared across all users of your app\" (not on the checked page)",
+      "Composio custom-auth configuration steps (not exercised)"
+    ]
+  },
+  "next_step": "Open GitHub → Settings → Developer settings → OAuth Apps and register the app (about 5 minutes). Use Composio managed auth meanwhile if you just want to prototype.",
+  "if_blocked": [
+    {
+      "situation": "Redirect/callback URL mismatch error",
+      "action": "Make the redirect_uri in your request match one of the callback URLs on the app settings page exactly.",
+      "url": "https://github.com/settings/developers"
+    },
+    {
+      "situation": "Need fine-grained permissions or org-owned installs",
+      "action": "Create a GitHub App instead of an OAuth App.",
+      "url": "https://docs.github.com/en/apps/creating-github-apps"
+    }
+  ],
+  "oauth_endpoints": {
+    "authorization_url": "https://github.com/login/oauth/authorize",
+    "token_url": "https://github.com/login/oauth/access_token"
+  }
+}

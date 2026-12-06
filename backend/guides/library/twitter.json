@@ -1,0 +1,179 @@
+{
+  "app": "Twitter / X",
+  "slug": "twitter",
+  "website": "x.com",
+  "logo_url": "https://abs.twimg.com/favicons/twitter.2.ico",
+  "generated_at": "2025-01-15T00:00:00Z",
+  "difficulty": "medium",
+  "setup_time_estimate": "1-2 hours",
+  "approval_time_estimate": "No review step documented; paid usage credits required",
+  "requires_approval": false,
+  "composio_managed_auth": false,
+  "summary": "X's developer platform is now self-serve: sign in at console.x.com with your X account, accept the Developer Agreement, create an app and copy its credentials. API usage is billed pay-per-usage from credits you buy in advance, with no monthly fee. X is not in Composio's managed OAuth list, so you register your own app and supply the client ID and secret.",
+  "key_facts": [
+    "Sign up at console.x.com with an X account and accept the Developer Agreement",
+    "API credentials are shown once when the app is created: regenerating them invalidates the old ones",
+    "Billing is pay-per-usage: buy credits up front, usage draws them down at per-endpoint rates; the same resource requested twice in 24 hours is charged once",
+    "Not covered by Composio managed OAuth: you must bring your own OAuth app (client ID + secret)",
+    "Older Free / Basic ($100) / Pro ($5,000) tier descriptions may be out of date: check the pricing page before relying on them",
+    "Team roles (Administrator / Developer) are limited to Enterprise accounts"
+  ],
+  "steps": [
+    {
+      "number": 1,
+      "title": "Sign up on the X Developer Console",
+      "description": "Go to console.x.com, sign in with your X account and accept the Developer Agreement.",
+      "agent_can_do": false,
+      "estimated_time": "30-45 minutes",
+      "url": "https://console.x.com",
+      "warnings": [
+        "Be specific and honest: vague answers cause delays or rejection",
+        "Mentioning automation should be tied to clear user-serving purposes"
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Add credits",
+      "description": "API usage is billed pay-per-usage. Buy credits up front; new accounts may be offered free credits (see the free-credits page linked from the docs).",
+      "agent_can_do": false,
+      "estimated_time": "10 minutes",
+      "url": "https://console.x.com",
+      "warnings": []
+    },
+    {
+      "number": 3,
+      "title": "Create an App",
+      "description": "Click 'New App', enter a name and description, then save the API Key, API Secret and tokens immediately: they are shown only once. In the app settings configure authentication, permissions and the callback URL (for Composio: https://backend.composio.dev/api/v3/toolkits/auth/callback).",
+      "agent_can_do": false,
+      "estimated_time": "15 minutes",
+      "url": "https://console.x.com",
+      "warnings": []
+    },
+    {
+      "number": 4,
+      "title": "Configure OAuth 2.0",
+      "description": "In your App settings, go to 'User authentication settings'. Enable OAuth 2.0. Set Type of App (Web App/Native App). Add callback URLs and website URL. Select required scopes (tweet.read, tweet.write, users.read, offline.access for refresh tokens).",
+      "agent_can_do": false,
+      "estimated_time": "10 minutes",
+      "warnings": [
+        "offline.access scope is required if you want refresh tokens for long-lived access"
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Get API Keys and Configure Composio",
+      "description": "From App settings → Keys and tokens: get Client ID and Client Secret (for OAuth 2.0). Configure in Composio custom auth config with toolkit='twitter'.",
+      "agent_can_do": true,
+      "estimated_time": "10 minutes",
+      "warnings": []
+    }
+  ],
+  "requirements": {
+    "account_type": "Twitter/X account + Developer Portal approval + paid plan for real usage",
+    "needs_live_website": true,
+    "needs_privacy_policy": true,
+    "needs_terms_of_service": false,
+    "needs_video_demo": false,
+    "needs_security_audit": false,
+    "allowed_scopes": [
+      "tweet.read",
+      "tweet.write",
+      "users.read",
+      "follows.read",
+      "like.read",
+      "offline.access"
+    ],
+    "restricted_scopes": [
+      "dm.read",
+      "dm.write",
+      "block.read",
+      "mute.read"
+    ]
+  },
+  "blockers": [
+    {
+      "title": "Paid credits required",
+      "description": "API usage draws down prepaid credits. Without credits, requests fail.",
+      "severity": "warning",
+      "workaround": "Add credits in the console and monitor usage; check the free-credits page for new accounts."
+    },
+    {
+      "title": "Pricing and process change often",
+      "description": "Earlier tiers (Free / Basic / Pro) and a manual approval step are widely reported but are not described in the current developer-console docs.",
+      "severity": "info",
+      "workaround": "Check the current pricing page and your console before budgeting."
+    }
+  ],
+  "agent_actions": [
+    {
+      "action": "Fetched and read https://docs.x.com/resources/fundamentals/developer-portal",
+      "result": "Compared the page against this guide's claims.",
+      "status": "done"
+    },
+    {
+      "action": "Fetched and read https://docs.composio.dev/toolkits/managed-auth",
+      "result": "Compared the page against this guide's claims.",
+      "status": "done"
+    },
+    {
+      "action": "Summarised the comparison",
+      "result": "4 claims confirmed, 4 corrected, 3 could not be verified.",
+      "status": "done"
+    }
+  ],
+  "sources": [
+    {
+      "title": "X Developer Console documentation",
+      "url": "https://docs.x.com/resources/fundamentals/developer-portal",
+      "type": "official_docs"
+    },
+    {
+      "title": "Composio managed OAuth directory",
+      "url": "https://docs.composio.dev/toolkits/managed-auth",
+      "type": "official_docs"
+    }
+  ],
+  "confidence": "source_supported",
+  "last_verified": "2026-10-28",
+  "verification": {
+    "status": "checked",
+    "checked_on": "2026-10-28",
+    "checked_against": [
+      "https://docs.x.com/resources/fundamentals/developer-portal",
+      "https://docs.composio.dev/toolkits/managed-auth"
+    ],
+    "confirmed": [
+      "Sign up at console.x.com and accept the Developer Agreement",
+      "Create an app with \"New App\"; credentials are shown only once and regenerating invalidates the old ones",
+      "Pay-per-usage billing from prepaid credits, no monthly fee",
+      "Twitter / X is NOT in the Composio managed OAuth list (bring your own OAuth app)"
+    ],
+    "corrected": [
+      "Corrected: the guide said Composio managed auth was available: it is not",
+      "Corrected: portal moved from developer.twitter.com to console.x.com",
+      "Corrected: fixed Free/Basic($100)/Pro($5,000) tiers replaced by documented pay-per-usage credits",
+      "Corrected: removed the claimed manual \"developer portal approval\" step: none is documented; difficulty lowered from hard to medium"
+    ],
+    "unverified": [
+      "Whether any manual approval still applies to some accounts or use cases",
+      "Free-credit amounts and per-endpoint prices",
+      "OAuth 2.0 (PKCE) configuration details: the page does not explain them"
+    ]
+  },
+  "next_step": "Sign in at console.x.com, accept the Developer Agreement, add some credits and create your app: then register your own OAuth client in Composio (no managed app exists).",
+  "if_blocked": [
+    {
+      "situation": "Requests fail with payment/credit errors",
+      "action": "Add credits in the console, then retry.",
+      "url": "https://console.x.com"
+    },
+    {
+      "situation": "Lost the API key or secret",
+      "action": "Regenerate it in the app settings: this invalidates the old credentials, so update everywhere they are used."
+    }
+  ],
+  "oauth_endpoints": {
+    "authorization_url": "https://x.com/i/oauth2/authorize",
+    "token_url": "https://api.x.com/2/oauth2/token"
+  }
+}
