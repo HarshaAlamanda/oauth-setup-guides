@@ -20,6 +20,16 @@
     "Salesforce uses instance-specific URLs (e.g., mycompany.my.salesforce.com): impacts redirect URI config",
     "Composio managed auth available for prototyping"
   ],
+  "requirements": {
+    "account_type": "Salesforce Developer Edition org (free) or any Salesforce org where you hold the 'Create and Edit External Client Apps' user permission",
+    "needs_live_website": false,
+    "needs_privacy_policy": false,
+    "needs_terms_of_service": false,
+    "needs_demo_video": false,
+    "needs_security_audit": false,
+    "allowed_scopes": ["api", "refresh_token", "offline_access", "openid", "profile", "email"],
+    "restricted_scopes": ["full", "admin"]
+  },
   "steps": [
     {
       "number": 1,
@@ -37,9 +47,7 @@
       "agent_can_do": false,
       "estimated_time": "10 minutes",
       "url": "https://help.salesforce.com/s/articleView?id=xcloud.create_a_local_external_client_app.htm&type=5",
-      "warnings": [
-        "Requires the 'Create and Edit External Client Apps' user permission"
-      ]
+      "warnings": ["Requires the 'Create and Edit External Client Apps' user permission"]
     },
     {
       "number": 3,
@@ -73,26 +81,43 @@
     {
       "title": "Per-org admin policies",
       "description": "Each Salesforce org's admin can restrict which external client apps users may authorize. Your app working in your own org does not guarantee it is allowed in a customer org.",
-      "severity": "high"
+      "severity": "warning",
+      "workaround": "Ask the customer org's admin to allow the app in that org."
     },
     {
       "title": "Instance-specific URLs",
       "description": "Salesforce orgs live on instance-specific My Domain URLs, so authorization and token endpoints differ per org.",
-      "severity": "medium"
+      "severity": "warning",
+      "workaround": "Use the org's My Domain URL for authorize/token calls instead of a single global host."
     },
     {
       "title": "Connected app creation restricted",
       "description": "As of Spring '26, creating a new connected app is restricted. Existing connected apps can still be used, but new integrations should use an External Client App.",
-      "severity": "medium"
+      "severity": "warning",
+      "workaround": "Create an External Client App in Setup via External Client App Manager."
     }
   ],
-  "agent_log": [
+  "agent_actions": [
     "Re-checked the Salesforce guide against Salesforce Help on 2026-12-18 (see verification)."
   ],
+  "sources": [
+    {"title": "Create an External Client App", "url": "https://help.salesforce.com/s/articleView?id=xcloud.create_a_local_external_client_app.htm&type=5"},
+    {"title": "Configure the External Client App OAuth Settings", "url": "https://help.salesforce.com/s/articleView?id=xcloud.configure_external_client_app_oauth_settings.htm&type=5"},
+    {"title": "External Client Apps", "url": "https://help.salesforce.com/s/articleView?id=xcloud.external_client_apps.htm&type=5"},
+    {"title": "Composio managed auth", "url": "https://docs.composio.dev/toolkits/managed-auth"}
+  ],
+  "confidence": "source_supported",
+  "last_verified": "2026-12-18",
+  "next_step": "Create a local External Client App in your org and test the authorization flow with your exact HTTPS callback URL.",
+  "if_blocked": "If you cannot create an External Client App, check that your user holds the 'Create and Edit External Client Apps' permission; if a customer org blocks authorization, that org's admin must allow the app there.",
+  "oauth_endpoints": {
+    "authorize_url": "https://login.salesforce.com/services/oauth2/authorize",
+    "token_url": "https://login.salesforce.com/services/oauth2/token"
+  },
   "verification": {
-    "checked": true,
-    "checked_at": "2026-12-18",
-    "sources": [
+    "status": "checked",
+    "checked_on": "2026-12-18",
+    "checked_against": [
       "https://help.salesforce.com/s/articleView?id=xcloud.create_a_local_external_client_app.htm&type=5",
       "https://help.salesforce.com/s/articleView?id=xcloud.configure_external_client_app_oauth_settings.htm&type=5",
       "https://help.salesforce.com/s/articleView?id=xcloud.external_client_apps.htm&type=5",
