@@ -6,171 +6,86 @@
   "generated_at": "2025-01-15T00:00:00Z",
   "difficulty": "hard",
   "setup_time_estimate": "3-6 hours",
-  "approval_time_estimate": "1-3 weeks (for AppExchange listing; direct OAuth is immediate)",
+  "approval_time_estimate": "No approval timeline is published for a local External Client App in the pages checked; AppExchange distribution is a separate process",
   "requires_approval": false,
   "composio_managed_auth": true,
-  "summary": "Salesforce OAuth setup is technically complex but functional without approval for direct integrations. You create a 'Connected App' in Salesforce Setup: this works immediately for connecting user accounts. If you want to distribute through the Salesforce AppExchange (marketplace), that's a separate multi-week security review process requiring a Salesforce Partner account. Most Composio integrations only need the direct Connected App approach.",
+  "summary": "For a new Salesforce OAuth integration, create an External Client App in Setup. Connected app creation is restricted as of Spring '26, although existing connected apps can still be used. A local External Client App lets you configure OAuth callback URLs and scopes for your org without an AppExchange listing.",
   "key_facts": [
-    "Connected App registration is self-service and works immediately: no wait time for direct OAuth",
-    "AppExchange listing (optional marketplace) requires Salesforce security review: 1-3 weeks",
-    "Users need a Salesforce org (instance): there's no single Salesforce login like Google",
+    "Connected app creation is restricted as of Spring '26; Salesforce recommends external client apps instead, and existing connected apps can continue to be used",
+    "Creating an External Client App requires the 'Create and Edit External Client Apps' user permission",
+    "In Setup, search for 'External Client App Manager', then click 'New External Client App'; name, contact email and distribution state are required",
+    "OAuth callback URLs must use HTTPS and match the redirect URI in the authorization request exactly",
+    "The OAuth plugin provides the consumer key and consumer secret used as the OAuth client credentials",
     "Each Salesforce org may have different OAuth policies set by their admin: your app may be blocked",
     "Salesforce uses instance-specific URLs (e.g., mycompany.my.salesforce.com): impacts redirect URI config",
     "Composio managed auth available for prototyping"
   ],
-  "steps": [
-    {
-      "number": 1,
-      "title": "Get Salesforce Developer Account",
-      "description": "Sign up for a free Salesforce Developer Edition org at developer.salesforce.com. This is a fully functional Salesforce instance for development. You'll need this to create and test your Connected App.",
-      "agent_can_do": false,
-      "estimated_time": "15 minutes",
-      "url": "https://developer.salesforce.com/signup",
-      "warnings": []
-    },
-    {
-      "number": 2,
-      "title": "Create a Connected App",
-      "description": "In Salesforce Setup (gear icon → Setup), search for 'App Manager' → 'New Connected App'. Fill in: Connected App Name, API Name (auto-filled), Contact Email. Check 'Enable OAuth Settings'.",
-      "agent_can_do": false,
-      "estimated_time": "15 minutes",
-      "url": "https://login.salesforce.com",
-      "warnings": [
-        "The Connected App belongs to the org where it's created: use your Developer Edition org"
-      ]
-    },
-    {
-      "number": 3,
-      "title": "Configure OAuth Settings",
-      "description": "In the OAuth settings section: add your callback URL (for Composio: https://backend.composio.dev/api/v3/toolkits/auth/callback). Select OAuth scopes: 'Access and manage your data (api)', 'Perform requests on your behalf at any time (refresh_token)', and any others needed. Save the Connected App.",
-      "agent_can_do": false,
-      "estimated_time": "15 minutes",
-      "warnings": [
-        "Salesforce takes 2-10 minutes to activate a new Connected App after saving",
-        "The 'refresh_token' scope is needed for long-term access: don't forget it"
-      ]
-    },
-    {
-      "number": 4,
-      "title": "Retrieve Client Credentials",
-      "description": "After saving, view the Connected App. Go to 'Manage Consumer Details' to see the Consumer Key (Client ID) and Consumer Secret. Copy these carefully.",
-      "agent_can_do": false,
-      "estimated_time": "5 minutes",
-      "warnings": [
-        "Consumer Secret is sensitive: treat like a password",
-        "If you lose it, you must generate a new one (invalidating the old)"
-      ]
-    },
-    {
-      "number": 5,
-      "title": "Handle Multi-Instance Complexity",
-      "description": "Salesforce users log in to different instances (login.salesforce.com, test.salesforce.com for sandboxes, or custom domains). Configure your OAuth flow to use login.salesforce.com as the auth endpoint, which automatically routes to the user's correct instance.",
-      "agent_can_do": true,
-      "estimated_time": "30 minutes",
-      "warnings": [
-        "Never hardcode a specific instance URL: always use login.salesforce.com for the auth flow",
-        "Sandbox orgs use test.salesforce.com: maintain separate Connected Apps for sandbox and production"
-      ]
-    },
-    {
-      "number": 6,
-      "title": "Configure in Composio",
-      "description": "Create a Composio custom auth config with toolkit='salesforce', your Consumer Key and Consumer Secret. Set the token URL and auth URL to Salesforce's OAuth endpoints.",
-      "agent_can_do": true,
-      "estimated_time": "10 minutes",
-      "warnings": []
-    }
-  ],
   "requirements": {
-    "account_type": "Free Salesforce Developer Edition sufficient for setup and testing",
+    "account_type": "Salesforce Developer Edition org (free) or any Salesforce org where you hold the 'Create and Edit External Client Apps' user permission",
     "needs_live_website": false,
     "needs_privacy_policy": false,
     "needs_terms_of_service": false,
     "needs_video_demo": false,
     "needs_security_audit": false,
-    "allowed_scopes": [
-      "api",
-      "refresh_token",
-      "offline_access",
-      "openid",
-      "profile",
-      "email"
-    ],
-    "restricted_scopes": [
-      "full",
-      "admin"
-    ]
+    "allowed_scopes": ["api", "refresh_token", "offline_access", "openid", "profile", "email"],
+    "restricted_scopes": ["full", "admin"]
   },
+  "steps": [
+    {"number": 1, "title": "Get a Salesforce org", "description": "Use a Salesforce Developer Edition org or another org where you have the 'Create and Edit External Client Apps' user permission. You create and test the External Client App inside that org; there is no single global Salesforce developer console like Google's.", "agent_can_do": false, "estimated_time": "15 minutes", "url": "https://developer.salesforce.com/signup", "warnings": []},
+    {"number": 2, "title": "Create an External Client App", "description": "In Setup, search for 'External Client App Manager' and click 'New External Client App'. Enter a name and contact email, choose the distribution state (Local for use in your org), and save. Do not start from 'New Connected App': connected app creation is restricted as of Spring '26, although existing connected apps can still be used.", "agent_can_do": false, "estimated_time": "10 minutes", "url": "https://help.salesforce.com/s/articleView?id=xcloud.create_a_local_external_client_app.htm&type=5", "warnings": ["Requires the 'Create and Edit External Client Apps' user permission"]},
+    {"number": 3, "title": "Configure OAuth callback URLs and scopes", "description": "Open the External Client App, enable the OAuth plugin, and add your callback URL. The callback URL must use HTTPS and match the redirect_uri in the authorization request exactly; Salesforce allows up to 2000 characters for the callback URL value. Select only the OAuth scopes your integration needs.", "agent_can_do": false, "estimated_time": "10 minutes", "url": "https://help.salesforce.com/s/articleView?id=xcloud.configure_external_client_app_oauth_settings.htm&type=5", "warnings": []},
+    {"number": 4, "title": "Retrieve the consumer key and secret", "description": "From the External Client App's OAuth settings, reveal and copy the consumer key (OAuth client ID) and consumer secret (OAuth client secret) into your application's secret storage. Treat the consumer secret like a password and rotate it if it is exposed.", "agent_can_do": false, "estimated_time": "5 minutes", "url": "https://help.salesforce.com/s/articleView?id=xcloud.configure_external_client_app_oauth_settings.htm&type=5", "warnings": []},
+    {"number": 5, "title": "Test the authorization flow in your org", "description": "Run the OAuth authorization flow against your org's My Domain URL and confirm the redirect lands on the exact callback URL you registered, with the scopes you selected. If an admin policy blocks the app in a customer org, that org's admin must allow it there.", "agent_can_do": false, "estimated_time": "30 minutes", "url": "https://help.salesforce.com/s/articleView?id=xcloud.external_client_apps.htm&type=5", "warnings": []}
+  ],
   "blockers": [
-    {
-      "title": "Salesforce Org Admin Controls",
-      "description": "Each Salesforce org's admin can block third-party OAuth apps or require approval for Connected Apps. Users may be unable to connect even if your Connected App is set up correctly.",
-      "severity": "warning",
-      "workaround": "Document that users may need to request their Salesforce admin to allow your Connected App. Provide guidance for admins."
-    },
-    {
-      "title": "New Connected App Activation Delay",
-      "description": "After creating a Connected App, Salesforce takes 2-10 minutes to activate it. OAuth attempts during this window will fail.",
-      "severity": "warning",
-      "workaround": "Wait 10 minutes after creating the Connected App before testing."
-    },
-    {
-      "title": "Instance URL Complexity",
-      "description": "Salesforce's multi-instance architecture means users authenticate to different URLs. If not handled correctly, tokens may not work with the user's actual data endpoint.",
-      "severity": "warning",
-      "workaround": "Always use login.salesforce.com for auth; extract the instance URL from the token response (it's included in the JSON response) and use it for subsequent API calls."
-    }
+    {"title": "Per-org admin policies", "description": "Each Salesforce org's admin can restrict which external client apps users may authorize. Your app working in your own org does not guarantee it is allowed in a customer org.", "severity": "warning", "workaround": "Ask the customer org's admin to allow the app in that org."},
+    {"title": "Instance-specific URLs", "description": "Salesforce orgs live on instance-specific My Domain URLs, so authorization and token endpoints differ per org.", "severity": "warning", "workaround": "Use the org's My Domain URL for authorize/token calls instead of a single global host."},
+    {"title": "Connected app creation restricted", "description": "As of Spring '26, creating a new connected app is restricted. Existing connected apps can still be used, but new integrations should use an External Client App.", "severity": "warning", "workaround": "Create an External Client App in Setup via External Client App Manager."}
   ],
   "agent_actions": [
-    {
-      "action": "Checked Composio managed-auth directory",
-      "result": "Salesforce is listed as Composio-managed OAuth",
-      "status": "done"
-    },
-    {
-      "action": "Verify setup steps and timelines against provider documentation",
-      "result": "Setup steps, requirements and approval timeline were written from public documentation and have NOT been re-checked against live sources in this verification pass; Attempted to check Salesforce Help: the page failed to load, so nothing was confirmed",
-      "status": "blocked"
-    }
+    {"action": "Checked Composio managed-auth directory", "result": "Salesforce is listed as Composio-managed OAuth", "status": "done"},
+    {"action": "Re-checked the Salesforce guide against Salesforce Help on 2026-12-18", "result": "Guide updated to External Client Apps; see verification", "status": "done"}
   ],
   "sources": [
-    {
-      "title": "Salesforce Connected App OAuth Guide",
-      "url": "https://help.salesforce.com/s/articleView?id=sf.connected_app_create_api_integration.htm",
-      "type": "official_docs"
-    },
-    {
-      "title": "Salesforce OAuth 2.0 Web Server Flow",
-      "url": "https://help.salesforce.com/s/articleView?id=sf.remoteaccess_oauth_web_server_flow.htm",
-      "type": "official_docs"
-    }
+    {"title": "Create an External Client App", "url": "https://help.salesforce.com/s/articleView?id=xcloud.create_a_local_external_client_app.htm&type=5", "type": "official_docs"},
+    {"title": "Configure the External Client App OAuth Settings", "url": "https://help.salesforce.com/s/articleView?id=xcloud.configure_external_client_app_oauth_settings.htm&type=5", "type": "official_docs"},
+    {"title": "External Client Apps", "url": "https://help.salesforce.com/s/articleView?id=xcloud.external_client_apps.htm&type=5", "type": "official_docs"},
+    {"title": "Composio managed auth", "url": "https://docs.composio.dev/toolkits/managed-auth", "type": "official_docs"}
   ],
   "confidence": "source_supported",
-  "last_verified": "2025-01-15",
-  "verification": {
-    "status": "not_checked",
-    "checked_on": "2026-10-28",
-    "checked_against": [
-      "https://docs.composio.dev/toolkits/managed-auth"
-    ],
-    "confirmed": [
-      "Salesforce is listed as Composio-managed OAuth"
-    ],
-    "corrected": [],
-    "unverified": [
-      "Setup steps, requirements and approval timeline were written from public documentation and have NOT been re-checked against live sources in this verification pass",
-      "Attempted to check Salesforce Help: the page failed to load, so nothing was confirmed"
-    ]
-  },
-  "next_step": "Create a Connected App (or the newer External Client App) in a developer org, add your callback URL and OAuth scopes, then test in a sandbox before targeting customer orgs.",
+  "last_verified": "2026-12-18",
+  "next_step": "Create a local External Client App in your org and test the authorization flow with your exact HTTPS callback URL.",
   "if_blocked": [
-    {
-      "situation": "Login fails against sandbox or custom domain",
-      "action": "Use the correct login host (login.salesforce.com, test.salesforce.com or the My Domain URL) for each org."
-    }
+    {"situation": "Cannot create an External Client App", "action": "Check that your user holds the 'Create and Edit External Client Apps' permission."},
+    {"situation": "Login fails against sandbox or custom domain", "action": "Use the correct login host (login.salesforce.com, test.salesforce.com or the My Domain URL)."}
   ],
   "oauth_endpoints": {
     "authorization_url": "https://login.salesforce.com/services/oauth2/authorize",
     "token_url": "https://login.salesforce.com/services/oauth2/token"
+  },
+  "verification": {
+    "status": "checked",
+    "checked_on": "2026-12-18",
+    "checked_against": [
+      "https://help.salesforce.com/s/articleView?id=xcloud.create_a_local_external_client_app.htm&type=5",
+      "https://help.salesforce.com/s/articleView?id=xcloud.configure_external_client_app_oauth_settings.htm&type=5",
+      "https://help.salesforce.com/s/articleView?id=xcloud.external_client_apps.htm&type=5",
+      "https://docs.composio.dev/toolkits/managed-auth"
+    ],
+    "confirmed": [
+      "Salesforce is listed as Composio-managed OAuth",
+      "Creating an External Client App requires the 'Create and Edit External Client Apps' user permission",
+      "Setup path: search for 'External Client App Manager', then 'New External Client App'; name, contact email and distribution state are required",
+      "OAuth callback URLs must use HTTPS and match the redirect URI in the authorization request exactly",
+      "The OAuth plugin provides the consumer key and consumer secret"
+    ],
+    "corrected": [
+      "Corrected: the guide told users to create a new Connected App via App Manager. Connected app creation is restricted as of Spring '26 and Salesforce recommends external client apps instead (existing connected apps can still be used), so the steps now create an External Client App",
+      "Removed: the '1-3 weeks' AppExchange security-review timeline as a stated fact; no such timeline is published on the pages checked"
+    ],
+    "unverified": [
+      "AppExchange listing / security-review requirements and timeline (separate distribution process, not covered by the pages checked)",
+      "Whether any approval is needed before users in another org can authorize a packaged External Client App"
+    ]
   }
 }
