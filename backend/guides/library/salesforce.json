@@ -25,93 +25,42 @@
     "needs_live_website": false,
     "needs_privacy_policy": false,
     "needs_terms_of_service": false,
-    "needs_demo_video": false,
+    "needs_video_demo": false,
     "needs_security_audit": false,
     "allowed_scopes": ["api", "refresh_token", "offline_access", "openid", "profile", "email"],
     "restricted_scopes": ["full", "admin"]
   },
   "steps": [
-    {
-      "number": 1,
-      "title": "Get a Salesforce org",
-      "description": "Use a Salesforce Developer Edition org or another org where you have the 'Create and Edit External Client Apps' user permission. You create and test the External Client App inside that org; there is no single global Salesforce developer console like Google's.",
-      "agent_can_do": false,
-      "estimated_time": "15 minutes",
-      "url": "https://developer.salesforce.com/signup",
-      "warnings": []
-    },
-    {
-      "number": 2,
-      "title": "Create an External Client App",
-      "description": "In Setup, search for 'External Client App Manager' and click 'New External Client App'. Enter a name and contact email, choose the distribution state (Local for use in your org), and save. Do not start from 'New Connected App': connected app creation is restricted as of Spring '26, although existing connected apps can still be used.",
-      "agent_can_do": false,
-      "estimated_time": "10 minutes",
-      "url": "https://help.salesforce.com/s/articleView?id=xcloud.create_a_local_external_client_app.htm&type=5",
-      "warnings": ["Requires the 'Create and Edit External Client Apps' user permission"]
-    },
-    {
-      "number": 3,
-      "title": "Configure OAuth callback URLs and scopes",
-      "description": "Open the External Client App, enable the OAuth plugin, and add your callback URL. The callback URL must use HTTPS and match the redirect_uri in the authorization request exactly; Salesforce allows up to 2000 characters for the callback URL value. Select only the OAuth scopes your integration needs.",
-      "agent_can_do": false,
-      "estimated_time": "10 minutes",
-      "url": "https://help.salesforce.com/s/articleView?id=xcloud.configure_external_client_app_oauth_settings.htm&type=5",
-      "warnings": []
-    },
-    {
-      "number": 4,
-      "title": "Retrieve the consumer key and secret",
-      "description": "From the External Client App's OAuth settings, reveal and copy the consumer key (OAuth client ID) and consumer secret (OAuth client secret) into your application's secret storage. Treat the consumer secret like a password and rotate it if it is exposed.",
-      "agent_can_do": false,
-      "estimated_time": "5 minutes",
-      "url": "https://help.salesforce.com/s/articleView?id=xcloud.configure_external_client_app_oauth_settings.htm&type=5",
-      "warnings": []
-    },
-    {
-      "number": 5,
-      "title": "Test the authorization flow in your org",
-      "description": "Run the OAuth authorization flow against your org's My Domain URL and confirm the redirect lands on the exact callback URL you registered, with the scopes you selected. If an admin policy blocks the app in a customer org, that org's admin must allow it there.",
-      "agent_can_do": false,
-      "estimated_time": "30 minutes",
-      "url": "https://help.salesforce.com/s/articleView?id=xcloud.external_client_apps.htm&type=5",
-      "warnings": []
-    }
+    {"number": 1, "title": "Get a Salesforce org", "description": "Use a Salesforce Developer Edition org or another org where you have the 'Create and Edit External Client Apps' user permission. You create and test the External Client App inside that org; there is no single global Salesforce developer console like Google's.", "agent_can_do": false, "estimated_time": "15 minutes", "url": "https://developer.salesforce.com/signup", "warnings": []},
+    {"number": 2, "title": "Create an External Client App", "description": "In Setup, search for 'External Client App Manager' and click 'New External Client App'. Enter a name and contact email, choose the distribution state (Local for use in your org), and save. Do not start from 'New Connected App': connected app creation is restricted as of Spring '26, although existing connected apps can still be used.", "agent_can_do": false, "estimated_time": "10 minutes", "url": "https://help.salesforce.com/s/articleView?id=xcloud.create_a_local_external_client_app.htm&type=5", "warnings": ["Requires the 'Create and Edit External Client Apps' user permission"]},
+    {"number": 3, "title": "Configure OAuth callback URLs and scopes", "description": "Open the External Client App, enable the OAuth plugin, and add your callback URL. The callback URL must use HTTPS and match the redirect_uri in the authorization request exactly; Salesforce allows up to 2000 characters for the callback URL value. Select only the OAuth scopes your integration needs.", "agent_can_do": false, "estimated_time": "10 minutes", "url": "https://help.salesforce.com/s/articleView?id=xcloud.configure_external_client_app_oauth_settings.htm&type=5", "warnings": []},
+    {"number": 4, "title": "Retrieve the consumer key and secret", "description": "From the External Client App's OAuth settings, reveal and copy the consumer key (OAuth client ID) and consumer secret (OAuth client secret) into your application's secret storage. Treat the consumer secret like a password and rotate it if it is exposed.", "agent_can_do": false, "estimated_time": "5 minutes", "url": "https://help.salesforce.com/s/articleView?id=xcloud.configure_external_client_app_oauth_settings.htm&type=5", "warnings": []},
+    {"number": 5, "title": "Test the authorization flow in your org", "description": "Run the OAuth authorization flow against your org's My Domain URL and confirm the redirect lands on the exact callback URL you registered, with the scopes you selected. If an admin policy blocks the app in a customer org, that org's admin must allow it there.", "agent_can_do": false, "estimated_time": "30 minutes", "url": "https://help.salesforce.com/s/articleView?id=xcloud.external_client_apps.htm&type=5", "warnings": []}
   ],
   "blockers": [
-    {
-      "title": "Per-org admin policies",
-      "description": "Each Salesforce org's admin can restrict which external client apps users may authorize. Your app working in your own org does not guarantee it is allowed in a customer org.",
-      "severity": "warning",
-      "workaround": "Ask the customer org's admin to allow the app in that org."
-    },
-    {
-      "title": "Instance-specific URLs",
-      "description": "Salesforce orgs live on instance-specific My Domain URLs, so authorization and token endpoints differ per org.",
-      "severity": "warning",
-      "workaround": "Use the org's My Domain URL for authorize/token calls instead of a single global host."
-    },
-    {
-      "title": "Connected app creation restricted",
-      "description": "As of Spring '26, creating a new connected app is restricted. Existing connected apps can still be used, but new integrations should use an External Client App.",
-      "severity": "warning",
-      "workaround": "Create an External Client App in Setup via External Client App Manager."
-    }
+    {"title": "Per-org admin policies", "description": "Each Salesforce org's admin can restrict which external client apps users may authorize. Your app working in your own org does not guarantee it is allowed in a customer org.", "severity": "warning", "workaround": "Ask the customer org's admin to allow the app in that org."},
+    {"title": "Instance-specific URLs", "description": "Salesforce orgs live on instance-specific My Domain URLs, so authorization and token endpoints differ per org.", "severity": "warning", "workaround": "Use the org's My Domain URL for authorize/token calls instead of a single global host."},
+    {"title": "Connected app creation restricted", "description": "As of Spring '26, creating a new connected app is restricted. Existing connected apps can still be used, but new integrations should use an External Client App.", "severity": "warning", "workaround": "Create an External Client App in Setup via External Client App Manager."}
   ],
   "agent_actions": [
-    "Re-checked the Salesforce guide against Salesforce Help on 2026-12-18 (see verification)."
+    {"action": "Checked Composio managed-auth directory", "result": "Salesforce is listed as Composio-managed OAuth", "status": "done"},
+    {"action": "Re-checked the Salesforce guide against Salesforce Help on 2026-12-18", "result": "Guide updated to External Client Apps; see verification", "status": "done"}
   ],
   "sources": [
-    {"title": "Create an External Client App", "url": "https://help.salesforce.com/s/articleView?id=xcloud.create_a_local_external_client_app.htm&type=5"},
-    {"title": "Configure the External Client App OAuth Settings", "url": "https://help.salesforce.com/s/articleView?id=xcloud.configure_external_client_app_oauth_settings.htm&type=5"},
-    {"title": "External Client Apps", "url": "https://help.salesforce.com/s/articleView?id=xcloud.external_client_apps.htm&type=5"},
-    {"title": "Composio managed auth", "url": "https://docs.composio.dev/toolkits/managed-auth"}
+    {"title": "Create an External Client App", "url": "https://help.salesforce.com/s/articleView?id=xcloud.create_a_local_external_client_app.htm&type=5", "type": "official_docs"},
+    {"title": "Configure the External Client App OAuth Settings", "url": "https://help.salesforce.com/s/articleView?id=xcloud.configure_external_client_app_oauth_settings.htm&type=5", "type": "official_docs"},
+    {"title": "External Client Apps", "url": "https://help.salesforce.com/s/articleView?id=xcloud.external_client_apps.htm&type=5", "type": "official_docs"},
+    {"title": "Composio managed auth", "url": "https://docs.composio.dev/toolkits/managed-auth", "type": "official_docs"}
   ],
   "confidence": "source_supported",
   "last_verified": "2026-12-18",
   "next_step": "Create a local External Client App in your org and test the authorization flow with your exact HTTPS callback URL.",
-  "if_blocked": "If you cannot create an External Client App, check that your user holds the 'Create and Edit External Client Apps' permission; if a customer org blocks authorization, that org's admin must allow the app there.",
+  "if_blocked": [
+    {"situation": "Cannot create an External Client App", "action": "Check that your user holds the 'Create and Edit External Client Apps' permission."},
+    {"situation": "Login fails against sandbox or custom domain", "action": "Use the correct login host (login.salesforce.com, test.salesforce.com or the My Domain URL)."}
+  ],
   "oauth_endpoints": {
-    "authorize_url": "https://login.salesforce.com/services/oauth2/authorize",
+    "authorization_url": "https://login.salesforce.com/services/oauth2/authorize",
     "token_url": "https://login.salesforce.com/services/oauth2/token"
   },
   "verification": {
