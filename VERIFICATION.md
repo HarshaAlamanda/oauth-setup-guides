@@ -22,8 +22,8 @@ Five guides added later (Linear, Discord, Asana, Figma, Stripe Apps) were writte
 | LinkedIn | Checked against docs | 5 | 2 | 3 |
 | Microsoft | Not re-checked | 1 | 0 | 1 |
 | Notion | Checked against docs | 5 | 3 | 2 |
-| Salesforce | Not re-checked | 1 | 0 | 2 |
-| Slack | Checked against docs | 5 | 3 | 2 |
+| Salesforce | Checked against docs | 5 | 2 | 2 |
+|  Slack | Checked against docs | 5 | 3 | 2 |
 | Stripe | Checked against docs | 7 | 0 | 2 |
 | Twitter / X | Checked against docs | 4 | 4 | 3 |
 | Zoom | Checked against docs | 6 | 2 | 2 |
@@ -304,3 +304,23 @@ For every library guide the agent can send deliberately invalid OAuth requests (
 ## Machine checks on generated guides
 
 Live-generated guides also run automated probes (`backend/agent/probe.py`): every URL the guide cites is fetched to see if it is reachable, and the provider's `/.well-known/openid-configuration` is probed for OAuth endpoints. These results appear in the guide's *Agent log* and *What was verified* sections; everything else in a generated guide is model-written from search results and is labelled accordingly.
+
+
+## Salesforce re-check (2026-12-18)
+
+This dated re-check supersedes the Salesforce section and the Salesforce bullets under "Not covered" above, which recorded the earlier pass where Salesforce Help failed to load.
+
+- **Status:** Checked against docs · **Confidence:** `source_supported` · **Managed auth flag:** `True`
+- **Checked against:** <https://help.salesforce.com/s/articleView?id=xcloud.create_a_local_external_client_app.htm&type=5>, <https://help.salesforce.com/s/articleView?id=xcloud.configure_external_client_app_oauth_settings.htm&type=5>, <https://help.salesforce.com/s/articleView?id=xcloud.external_client_apps.htm&type=5>, <https://docs.composio.dev/toolkits/managed-auth>
+- **Confirmed:**
+  - ✅ Salesforce is listed as Composio-managed OAuth
+  - ✅ Creating an External Client App requires the 'Create and Edit External Client Apps' user permission
+  - ✅ Setup path: search for 'External Client App Manager', then 'New External Client App'; name, contact email and distribution state are required
+  - ✅ OAuth callback URLs must use HTTPS and match the redirect URI in the authorization request exactly
+  - ✅ The OAuth plugin provides the consumer key and consumer secret
+- **Corrected:**
+  - 🛠 Corrected: the guide told users to create a new Connected App via App Manager. Connected app creation is restricted as of Spring '26 and Salesforce recommends external client apps instead (existing connected apps can still be used), so the steps now create an External Client App
+  - 🛠 Removed: the '1-3 weeks' AppExchange security-review timeline as a stated fact; no such timeline is published on the pages checked
+- **Could not verify:**
+  - ❓ AppExchange listing / security-review requirements and timeline (separate distribution process, not covered by the pages checked)
+  - ❓ Whether any approval is needed before users in another org can authorize a packaged External Client App
